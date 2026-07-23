@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="张兆亿 · 虚拟现实 — VR/AR交互设计 · 内容策划 · 视频与图文制作">
+  <title>张兆亿 · 虚拟现实</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== Splash Screen ===== -->
+  <div class="splash" id="splash" aria-hidden="false">
+    <div class="splash-earth-container" id="splashEarthContainer"></div>
+    <div class="splash-content">
+      <p class="splash-greeting">HELLO, I'M</p>
+      <h1 class="splash-name">ZZY</h1>
+      <p class="splash-hint">点击进入 · 拖拽旋转</p>
+    </div>
+  </div>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="navbar" id="navbar" aria-label="主导航">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="返回首页">ZZY</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-section="home" class="nav-link active">首页</a></li>
+        <li><a href="#about" data-section="about" class="nav-link">关于</a></li>
+        <li><a href="#projects" data-section="projects" class="nav-link">项目</a></li>
+        <li><a href="#strengths" data-section="strengths" class="nav-link">优势</a></li>
+        <li><a href="#contact" data-section="contact" class="nav-link">联系</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Mobile Menu Overlay ===== -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li><a href="#home" class="mobile-link">首页</a></li>
+      <li><a href="#about" class="mobile-link">关于</a></li>
+      <li><a href="#projects" class="mobile-link">项目</a></li>
+      <li><a href="#strengths" class="mobile-link">优势</a></li>
+      <li><a href="#contact" class="mobile-link">联系</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== Hero Section ===== -->
+  <section id="home" class="hero">
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-name">张兆亿</span>
+        <span class="hero-role">虚拟现实</span>
+      </h1>
+      <p class="hero-subtitle">VR/AR 交互设计 · 内容策划 · 视觉传达</p>
+      <a href="#contact" class="btn-hero">联系我</a>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+    <div class="hero-gradient"></div>
+  </section>
+
+  <!-- ===== About Section ===== -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-heading reveal">关于我</h2>
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <div class="avatar-wrapper">
+            <div class="avatar">
+              <span class="avatar-initials">ZZY</span>
+            </div>
+            <div class="avatar-glow"></div>
+          </div>
+          <h3 class="about-name">张兆亿</h3>
+          <p class="about-age">19岁 · 虚拟现实专业</p>
+        </div>
+        <div class="about-right reveal">
+          <p class="about-intro">
+            我是济南职业学院虚拟现实专业的应届毕业生。擅长将复杂的技术概念转化为用户易懂的交互体验，具备从内容策划、UI文案到视频制作的全链路视觉传达能力。主导开发过VR虚拟仿真教学系统，有完整的项目落地经验。
+          </p>
+          <div class="about-info-row">
+            <div class="info-item">
+              <span class="info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12M6 12h8"/></svg>
+              </span>
+              <span>1126309962@qq.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span>山东 · 济南</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-5"/></svg>
+              </span>
+              <span>济南职业学院</span>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item reveal">
+              <span class="stat-number" data-target="2">0</span>
+              <span class="stat-label">年项目经验</span>
+            </div>
+            <div class="stat-item reveal">
+              <span class="stat-number" data-target="10">0</span>
+              <span class="stat-label">完成项目</span>
+            </div>
+            <div class="stat-item reveal">
+              <span class="stat-number" data-target="1">0</span>
+              <span class="stat-label">VR 核心项目</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects Section ===== -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2 class="section-heading reveal">精选项目</h2>
+      <div class="project-card glass-card reveal">
+        <div class="project-image">
+          <div class="project-image-wrap">
+            <img src="assets/0cd9003c53a4d0eb2fb20b4c8c4aac90.jpg" alt="行星减速器VR教学系统截图" class="project-img">
+          </div>
+          <div class="project-tags">
+            <span class="tag">Unity3D</span>
+            <span class="tag">C#</span>
+            <span class="tag">VR 交互</span>
+            <span class="tag">UI 设计</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">行星减速器虚拟仿真教学系统</h3>
+          <p class="project-role">内容产品运营 · 独立完成</p>
+          <p class="project-desc">
+            针对机械专业实训设备贵、拆装机会少的痛点，独立策划并落地一套VR交互教学内容，覆盖用户调研、内容脚本、体验设计与数据回收全流程。
+          </p>
+          <ul class="project-features">
+            <li>
+              <span class="feature-dot"></span>
+              设计"认知—拆装—原理"三阶学习路径，将专业技术操作转化为步骤式教学内容
+            </li>
+            <li>
+              <span class="feature-dot"></span>
+              自研打字机逐字显示对话系统，模拟教师讲解节奏，显著提升完成率与使用时长
+            </li>
+            <li>
+              <span class="feature-dot"></span>
+              设计零件高亮辅助与抓取反馈，装配错误率降低 32%
+            </li>
+            <li>
+              <span class="feature-dot"></span>
+              独立完成产品演示视频的拍摄、剪辑、配音与字幕包装
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Strengths Section ===== -->
+  <section id="strengths" class="strengths">
+    <div class="container">
+      <h2 class="section-heading reveal">个人优势</h2>
+      <div class="strengths-grid">
+        <div class="strength-card glass-card reveal" style="--reveal-index: 0">
+          <div class="strength-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+          <h3>内容策划与文案</h3>
+          <p>擅长将复杂功能拆解为用户易懂的步骤式内容。可独立撰写产品引导语、活动文案、短视频脚本及UI界面文案。</p>
+        </div>
+        <div class="strength-card glass-card reveal" style="--reveal-index: 1">
+          <div class="strength-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <path d="M8 21h8M12 17v4"/>
+              <path d="M17 8l-5 5-2-2"/>
+            </svg>
+          </div>
+          <h3>视频与图文制作</h3>
+          <p>熟练使用 Premiere Pro / 剪映完成剪辑、调色、配音与特效包装；熟练 Photoshop 制作封面图、信息长图、海报。</p>
+        </div>
+        <div class="strength-card glass-card reveal" style="--reveal-index: 2">
+          <div class="strength-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>用户与数据思维</h3>
+          <p>具备VR交互设计经验，深刻理解用户操作路径与认知负荷；有主动记录数据并据此优化内容的实践经验。</p>
+        </div>
+      </div>
+      <div class="skills-row reveal">
+        <div class="skill-tag">Unity3D</div>
+        <div class="skill-tag">C#</div>
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">Premiere Pro</div>
+        <div class="skill-tag">Photoshop</div>
+        <div class="skill-tag">剪映</div>
+        <div class="skill-tag">VR 交互设计</div>
+        <div class="skill-tag">多平台内容适配</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section id="contact" class="contact">
+    <div class="contact-content">
+      <h2 class="section-heading reveal">联系我</h2>
+      <p class="contact-tagline reveal">期待与您合作，共同创造有价值的设计</p>
+      <div class="contact-card glass-card reveal">
+        <div class="contact-email-label">电子邮箱</div>
+        <span class="contact-email">1126309962@qq.com</span>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:1126309962@qq.com" class="contact-link-item glass-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12M6 12h8"/></svg>
+          <span>发送邮件</span>
+        </a>
+        <div class="contact-link-item glass-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>微信: zzy_design</span>
+        </div>
+        <a href="tel:13026589569" class="contact-link-item glass-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>130 2658 9569</span>
+        </a>
+      </div>
+      <p class="contact-closing reveal">"用设计让复杂变简单，让技术有温度"</p>
+    </div>
+    <footer class="site-footer">
+      <p>&copy; 2026 张兆亿. All rights reserved.</p>
+    </footer>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
